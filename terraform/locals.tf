@@ -5,6 +5,11 @@ locals {
       ["fast","Fast"],
       ["slow","Slow"]
     ]
+    environments = [
+      ["dev", "Dev"],
+      ["prod", "Prod"],
+      ["user", "User"]
+    ]
     interface = [
       ["ide", "IDE"],
       ["sata", "SATA"],
@@ -27,6 +32,12 @@ locals {
       ["Del", "Del"],
       ["Esc", "Esc"]
     ]
+    levels = [
+      ["h", "High"],
+      ["m", "Medium"],
+      ["l", "Low"],
+      ["na", "N/A"]
+    ]
     os_type = [
       ["l24", "Linux 2.4"],
       ["l26", "Linux 2.6+"],
@@ -46,6 +57,7 @@ locals {
       ["alpine", "Alpine"],
       ["debian", "Debian"],
       ["macports", "MacPorts"],
+      ["manual", "Manual"],
       ["pihole", "Pi-Hole"],
       ["rhel", "Red Hat"],
       ["talos", "Talos"],
@@ -176,6 +188,26 @@ locals {
       type        = "text"
     },
     {
+      name        = "Criticality"
+      default     = "na"
+      description = ""
+      choices     = "levels"
+      classes     = ["dcim.device", "virtualization.virtualmachine"]
+      regex       = ""
+      required    = true
+      type        = "select"
+    },
+    {
+      name        = "Environment"
+      default     = "dev"
+      description = ""
+      choices     = "environments"
+      classes     = ["dcim.device", "virtualization.virtualmachine"]
+      regex       = ""
+      required    = true
+      type        = "select"
+    },
+    {
       name        = "Interface"
       default     = "sata"
       description = ""
@@ -233,11 +265,12 @@ locals {
     },
     {
       name        = "Patching"
+      default     = "manual"
       description = ""
       choices     = "patching"
-      classes     = ["dcim.device", "virtualization.virtualmachine"]
+      classes     = ["dcim.platform"]
       regex       = ""
-      required    = false
+      required    = true
       type        = "select"
     },
     {
@@ -396,7 +429,7 @@ locals {
     },
     {
       name     = "Talos"
-      versions = [""]
+      versions = ["1.12","1.13","1.14"]
     },
     {
       name     = "TrueNAS Scale"
@@ -421,10 +454,6 @@ locals {
     {
       name     = "XCP-ng"
       versions = ["8.2"]
-    },
-    {
-      name     = "XOA"
-      versions = [""]
     }
   ]
 
