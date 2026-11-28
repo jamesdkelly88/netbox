@@ -58,7 +58,6 @@ locals {
       ["debian", "Debian"],
       ["macports", "MacPorts"],
       ["manual", "Manual"],
-      ["pihole", "Pi-Hole"],
       ["rhel", "Red Hat"],
       ["talos", "Talos"],
       ["wsus", "WSUS (Windows)"],
@@ -258,16 +257,6 @@ locals {
       default     = "l26"
       description = ""
       choices     = "os_type"
-      classes     = ["dcim.platform"]
-      regex       = ""
-      required    = true
-      type        = "select"
-    },
-    {
-      name        = "Patching"
-      default     = "manual"
-      description = ""
-      choices     = "patching"
       classes     = ["dcim.platform"]
       regex       = ""
       required    = true
